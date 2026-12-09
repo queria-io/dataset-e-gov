@@ -1,14 +1,26 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 法令本文（条）
-description: |-
-  法令の本文を条ごとに分けたテーブルです。1 行が 1 条で、本則と附則の両方を含みます。
+title:
+  ja: 法令本文（条）
+  en: Law text by article
+description:
+  ja: |-
+    法令の本文を条ごとに分けたテーブルです。1 行が 1 条で、本則と附則の両方を含みます。
 
-  - 現行の法令履歴と、施行日が来ていない改正後の法令履歴の本文を収録します。過去の法令履歴と廃止した法令の本文は含みません
-  - 条の無い本則・附則（短い附則など）は、項をまとめて 1 行にし、article_number を NULL にします
-  - text は項・号ごとに改行し、行頭に項番号（２・３）や号名（一・イ・（１））を付けます。ルビの読みは除きます
-  - 別表・様式は含みません
-  - 現行の本文だけを使うときは laws の law_revision_id と結合します
-  - source_url で、e-Gov 法令検索のその法令履歴のページをその条の位置で開けます
+    - 現行の法令履歴と、施行日が来ていない改正後の法令履歴の本文を収録します。過去の法令履歴と廃止した法令の本文は含みません
+    - 条の無い本則・附則（短い附則など）は、項をまとめて 1 行にし、article_number を NULL にします
+    - text は項・号ごとに改行し、行頭に項番号（２・３）や号名（一・イ・（１））を付けます。ルビの読みは除きます
+    - 別表・様式は含みません
+    - 現行の本文だけを使うときは、laws の law_revision_id と結合します
+    - source_url を開くと、e-Gov 法令検索でその法令履歴のページがその条の位置で開きます
+  en: |-
+    The text of laws split by article. Each row is one article, covering both the main provisions and the supplementary provisions.
+
+    - Contains the text of current law revisions and of revisions that amend a law but have not yet come into force. Past revisions and the text of repealed laws are not included
+    - A main or supplementary provision without articles (such as a short supplementary provision) is stored as one row with its paragraphs combined, and article_number is NULL
+    - text has a line break for each paragraph and item, prefixed with the paragraph number (２, ３) or the item name (一, イ, （１）). Ruby readings are removed
+    - Appended tables and forms are not included
+    - To use only the current text, join with law_revision_id in laws
+    - source_url opens the e-Gov Law Search page of that law revision at the position of the article
 primary_key: [law_revision_id, position]
 sources: [bulkdownload]
 columns:
