@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 法令の改正履歴
-description: |-
-  法令ごとの改正の履歴です。1 行が 1 法令履歴で、新規制定・改正・廃止のたびに行ができます。
+title:
+  ja: 法令の改正履歴
+  en: Law revisions
+description:
+  ja: |-
+    法令ごとの改正の履歴です。1 行が 1 法令履歴で、新規制定・改正・廃止のたびに行が加わります。
 
-  - 施行日が来ていない改正（current_revision_status が UnEnforced）も含みます
-  - どの改正法令でいつ改正されたかは amendment_law_id・amendment_law_num と amendment_enforcement_date で判定できます。改正法令の行も laws にあり、law_id で結合できます
-  - 改正の区分は、amendment_type が 1 かつ mission が New なら新規制定、mission が Partial なら一部改正、amendment_type が 8 か repeal_status が None 以外なら廃止です
+    - 施行日が来ていない改正（current_revision_status が UnEnforced）も含みます
+    - どの改正法令でいつ改正されたかは、amendment_law_id・amendment_law_number・amendment_enforcement_date で判定できます。改正法令の行も laws にあり、law_id で結合できます
+    - 改正の区分は次のとおり判定します。amendment_type が 1 で mission が New なら新規制定、mission が Partial なら一部改正、amendment_type が 8 か repeal_status が None 以外なら廃止です
+  en: |-
+    The revision history of each law. Each row is one law revision; a row is added for each enactment, amendment, and repeal.
+
+    - Includes amendments that have not yet come into force (current_revision_status is UnEnforced)
+    - Which amending law changed the law, and when, can be determined from amendment_law_id, amendment_law_number, and amendment_enforcement_date. The amending law also has a row in laws, which you can join on law_id
+    - The kind of revision is determined as follows. If amendment_type is 1 and mission is New, it is a new enactment. If mission is Partial, it is a partial amendment. If amendment_type is 8 or repeal_status is anything other than None, it is a repeal
 primary_key: [law_revision_id]
 sources: [swagger-ui]
 columns:
@@ -22,7 +31,7 @@ columns:
     description: この法令履歴の時点の法令名
   - name: law_title_kana
     title: 法令名の読み
-  - name: abbrev
+  - name: abbreviation
     title: 略称
   - name: category
     title: 分類
@@ -37,7 +46,7 @@ columns:
     title: 施行予定日
   - name: amendment_law_id
     title: 改正法令の法令 ID
-  - name: amendment_law_num
+  - name: amendment_law_number
     title: 改正法令の法令番号
   - name: amendment_law_title
     title: 改正法令名
@@ -57,7 +66,7 @@ columns:
     dimension: categorical
   - name: repeal_date
     title: 廃止日
-  - name: remain_in_force
+  - name: is_in_force_after_repeal
     title: 廃止後の効力
     description: 廃止後もなお効力を有する場合に true
   - name: current_revision_status

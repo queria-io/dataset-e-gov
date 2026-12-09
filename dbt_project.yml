@@ -10,6 +10,9 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+vars:
+  public_names: true
+
 models:
   e_gov:
     +database: e_gov
