@@ -4,7 +4,7 @@ description: |-
   法令ごとの改正の履歴です。1 行が 1 法令履歴で、新規制定・改正・廃止のたびに行ができます。
 
   - 施行日が来ていない改正（current_revision_status が UnEnforced）も含みます
-  - どの改正法令でいつ改正されたかは amendment_law_id・amendment_law_num と amendment_enforcement_date で判定できます。改正法令の行も laws にあり、law_id で結合できます
+  - どの改正法令でいつ改正されたかは amendment_law_id・amendment_law_number と amendment_enforcement_date で判定できます。改正法令の行も laws にあり、law_id で結合できます
   - 改正の区分は、amendment_type が 1 かつ mission が New なら新規制定、mission が Partial なら一部改正、amendment_type が 8 か repeal_status が None 以外なら廃止です
 primary_key: [law_revision_id]
 sources: [swagger-ui]
@@ -22,7 +22,7 @@ columns:
     description: この法令履歴の時点の法令名
   - name: law_title_kana
     title: 法令名の読み
-  - name: abbrev
+  - name: abbreviation
     title: 略称
   - name: category
     title: 分類
@@ -37,7 +37,7 @@ columns:
     title: 施行予定日
   - name: amendment_law_id
     title: 改正法令の法令 ID
-  - name: amendment_law_num
+  - name: amendment_law_number
     title: 改正法令の法令番号
   - name: amendment_law_title
     title: 改正法令名
@@ -57,7 +57,7 @@ columns:
     dimension: categorical
   - name: repeal_date
     title: 廃止日
-  - name: remain_in_force
+  - name: is_in_force_after_repeal
     title: 廃止後の効力
     description: 廃止後もなお効力を有する場合に true
   - name: current_revision_status
