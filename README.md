@@ -14,7 +14,7 @@
 
 - `law_id`（法令 ID）は法令ごとに付く 15 桁の ID で、改正しても変わりません
 - `law_revision_id`（法令履歴 ID）は `<法令 ID>_<施行日>_<改正法令の法令 ID>` の形です
-- `laws.articles.url` は e-Gov 法令検索でその法令履歴のページを開き、その条の位置へ移る URL です
+- `laws.articles.source_url` は e-Gov 法令検索でその法令履歴のページを開き、その条の位置へ移る URL です
 - 改正法令も 1 つの法令として `laws.laws` にあります。`laws.revisions.amendment_law_id` から結合できます
 
 ## 使い方
@@ -22,7 +22,7 @@
 ある法律の改正の履歴:
 
 ```sql
-SELECT amendment_enforcement_date, amendment_law_num, amendment_law_title, current_revision_status
+SELECT amendment_enforcement_date, amendment_law_number, amendment_law_title, current_revision_status
 FROM e_gov.laws.revisions
 WHERE law_id = '129AC0000000089'  -- 民法
 ORDER BY amendment_enforcement_date;
@@ -49,4 +49,4 @@ WHERE a.text LIKE '%個人情報%';
 - 告示・通達・条例は含みません
 - `laws.articles` は現行と未施行の法令履歴の本文です。過去の法令履歴と廃止した法令の本文は含みません
 - 別表・様式・図は `laws.articles` に含みません。条の中の表は、セルの文字を続けて本文に入れています
-- 条の無い本則・附則は、項をまとめて 1 行にし、`article_num` を NULL にしています
+- 条の無い本則・附則は、項をまとめて 1 行にし、`article_number` を NULL にしています

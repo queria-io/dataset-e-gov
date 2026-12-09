@@ -5,7 +5,7 @@ models:
     columns:
       - name: law_id
         data_tests: [unique, not_null]
-      - name: law_num
+      - name: law_number
         data_tests: [not_null]
       - name: law_title
         data_tests: [not_null]
@@ -30,5 +30,5 @@ models:
           - accepted_values:
               arguments:
                 values: [main, suppl]
-      - name: url
+      - name: source_url
         data_tests: [not_null]

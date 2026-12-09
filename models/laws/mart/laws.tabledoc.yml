@@ -12,22 +12,22 @@ columns:
   - name: law_id
     title: 法令 ID
     description: e-Gov 法令検索が法令ごとに付ける 15 桁の ID。改正しても変わらない
-  - name: law_num
+  - name: law_number
     title: 法令番号
     description: 例 平成十五年法律第五十七号
   - name: law_type
     title: 法令種別
     description: Constitution（憲法）・Act（法律）・CabinetOrder（政令）・ImperialOrder（勅令）・MinisterialOrdinance（府省令）・Rule（規則）。法律と政令の両方の性格を持つ法令は Act,CabinetOrder のように並ぶ
     dimension: categorical
-  - name: law_num_era
+  - name: law_number_era
     title: 法令番号の元号
     description: Meiji・Taisho・Showa・Heisei・Reiwa
-  - name: law_num_year
+  - name: law_number_year
     title: 法令番号の年
     description: 元号の年
-  - name: law_num_type
+  - name: law_number_type
     title: 法令番号の種別
-  - name: law_num_num
+  - name: law_number_serial
     title: 法令番号の番号
   - name: promulgation_date
     title: 公布日
@@ -35,7 +35,7 @@ columns:
     title: 法令名
   - name: law_title_kana
     title: 法令名の読み
-  - name: abbrev
+  - name: abbreviation
     title: 略称
     description: 複数あるときはカンマで区切って並ぶ
   - name: category
@@ -51,7 +51,7 @@ columns:
   - name: amendment_law_id
     title: 改正法令の法令 ID
     description: law_revision_id の法令履歴を作った改正法令。新規制定のときは NULL
-  - name: amendment_law_num
+  - name: amendment_law_number
     title: 改正法令の法令番号
   - name: amendment_law_title
     title: 改正法令名
