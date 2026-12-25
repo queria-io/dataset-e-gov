@@ -54,4 +54,6 @@ spatial_coverage: [JP]
 update_frequency: weekly
 schemas:
   - name: laws
-    title: 法令
+    title:
+      ja: 法令
+      en: Laws and regulations
