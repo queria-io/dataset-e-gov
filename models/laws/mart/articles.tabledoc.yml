@@ -25,36 +25,76 @@ primary_key: [law_revision_id, position]
 sources: [bulkdownload]
 columns:
   - name: law_revision_id
-    title: 法令履歴 ID
+    title:
+      ja: 法令履歴 ID
+      en: Law history ID
   - name: law_id
-    title: 法令 ID
+    title:
+      ja: 法令 ID
+      en: Law ID
   - name: position
-    title: 並び順
-    description: 法令履歴の中で本則・附則を通した条の順番。1 から始まる
+    title:
+      ja: 並び順
+      en: Sort order
+    description:
+      ja: 法令履歴の中で本則・附則を通した条の順番。1 から始まる
+      en: Order of articles through the main and supplementary provisions in the law revision history. Starts from 1
   - name: provision
-    title: 本則・附則
-    description: main（本則）・suppl（附則）
+    title:
+      ja: 本則・附則
+      en: Main or supplementary provisions
+    description:
+      ja: main（本則）・suppl（附則）
+      en: main (main provisions), suppl (supplementary provisions)
     dimension: categorical
   - name: amendment_law_number
-    title: 附則の改正法令番号
-    description: 附則が、どの改正法令で加わったものか。原始附則は NULL
+    title:
+      ja: 附則の改正法令番号
+      en: Law number of the amending law in the supplementary provisions
+    description:
+      ja: 附則が、どの改正法令で加わったものか。原始附則は NULL
+      en: Which amending law added the supplementary provisions. NULL for original supplementary provisions
   - name: source_url
     title: URL
-    description: e-Gov 法令検索で法令履歴のページを開き、その条の位置へ移る URL。改正附則の条は、e-Gov のページがその附則を表示していないときはページの先頭が開く。附則の改正法令を特定できないときは、ページの先頭を開く URL
+    description:
+      ja: e-Gov 法令検索で法令履歴のページを開き、その条の位置へ移る URL。改正附則の条は、e-Gov のページがその附則を表示していないときはページの先頭が開く。附則の改正法令を特定できないときは、ページの先頭を開く URL
+      en: URL that opens the law history page in e-Gov Law Search and moves to the position of the article. For articles of amending supplementary provisions, the top of the page opens when the e-Gov page does not display that supplementary provision. When the amending law of the supplementary provision cannot be identified, a URL that opens the top of the page
   - name: headings
-    title: 見出し
-    description: 条の上にある編・章・節・款・目の見出し。例 [第一編　総則, 第一章　通則]
+    title:
+      ja: 見出し
+      en: Heading
+    description:
+      ja: 条の上にある編・章・節・款・目の見出し。例 [第一編　総則, 第一章　通則]
+      en: 'Headings of "編・章・節・款・目" (part, chapter, section, subsection, division) above the article. Example: ["第一編　総則", "第一章　通則"] (Part I General Provisions, Chapter I Common Provisions)'
   - name: article_number
-    title: 条番号
-    description: XML の条番号。第四百七十二条の二 は 472_2
+    title:
+      ja: 条番号
+      en: Article number
+    description:
+      ja: XML の条番号。第四百七十二条の二 は 472_2
+      en: Article number in the XML. "第四百七十二条の二" (Article 472-2) is 472_2
   - name: article_title
-    title: 条名
-    description: 例 第一条
+    title:
+      ja: 条名
+      en: Article name
+    description:
+      ja: 例 第一条
+      en: 'Example: "第一条" (Article 1)'
   - name: caption
-    title: 条の見出し
-    description: 例 （基本原則）
+    title:
+      ja: 条の見出し
+      en: Article heading
+    description:
+      ja: 例 （基本原則）
+      en: 'Example: "（基本原則）" (Basic principles)'
   - name: text
-    title: 本文
+    title:
+      ja: 本文
+      en: Body text
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+      en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files
