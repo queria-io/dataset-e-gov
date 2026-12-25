@@ -19,59 +19,117 @@ primary_key: [law_revision_id]
 sources: [swagger-ui]
 columns:
   - name: law_revision_id
-    title: 法令履歴 ID
-    description: <法令 ID>_<施行日 YYYYMMDD>_<改正法令の法令 ID> の形。新規制定のときは改正法令の部分が 0 になる
+    title:
+      ja: 法令履歴 ID
+      en: Law history ID
+    description:
+      ja: <法令 ID>_<施行日 YYYYMMDD>_<改正法令の法令 ID> の形。新規制定のときは改正法令の部分が 0 になる
+      en: In the form <law ID>_<enforcement date YYYYMMDD>_<law ID of the amending law>. For new enactments, the amending law part is 0
   - name: law_id
-    title: 法令 ID
+    title:
+      ja: 法令 ID
+      en: Law ID
   - name: law_type
-    title: 法令種別
+    title:
+      ja: 法令種別
+      en: Law type
     dimension: categorical
   - name: law_title
-    title: 法令名
-    description: この法令履歴の時点の法令名
+    title:
+      ja: 法令名
+      en: Law name
+    description:
+      ja: この法令履歴の時点の法令名
+      en: Law name as of this point in the law history
   - name: law_title_kana
-    title: 法令名の読み
+    title:
+      ja: 法令名の読み
+      en: Reading of law name
   - name: abbreviation
-    title: 略称
+    title:
+      ja: 略称
+      en: Abbreviation
   - name: category
-    title: 分類
+    title:
+      ja: 分類
+      en: Classification
     dimension: categorical
   - name: amendment_promulgate_date
-    title: 改正法令の公布日
+    title:
+      ja: 改正法令の公布日
+      en: Promulgation date of amending legislation
   - name: amendment_enforcement_date
-    title: 施行日
+    title:
+      ja: 施行日
+      en: Effective date
   - name: amendment_enforcement_comment
-    title: 施行日の備考
+    title:
+      ja: 施行日の備考
+      en: Note on effective date
   - name: amendment_scheduled_enforcement_date
-    title: 施行予定日
+    title:
+      ja: 施行予定日
+      en: Scheduled effective date
   - name: amendment_law_id
-    title: 改正法令の法令 ID
+    title:
+      ja: 改正法令の法令 ID
+      en: Law ID of amending legislation
   - name: amendment_law_number
-    title: 改正法令の法令番号
+    title:
+      ja: 改正法令の法令番号
+      en: Law number of amending legislation
   - name: amendment_law_title
-    title: 改正法令名
+    title:
+      ja: 改正法令名
+      en: Name of amending legislation
   - name: amendment_law_title_kana
-    title: 改正法令名の読み
+    title:
+      ja: 改正法令名の読み
+      en: Reading of the amending legislation name
   - name: amendment_type
-    title: 改正の種別
-    description: 1（新規制定）・3（被改正）・8（廃止）など。法令 API の amendment_type の値
+    title:
+      ja: 改正の種別
+      en: Type of amendment
+    description:
+      ja: 1（新規制定）・3（被改正）・8（廃止）など。法令 API の amendment_type の値
+      en: 1 (new enactment), 3 (amended), 8 (repealed), etc. Value of amendment_type in the Laws API
     dimension: categorical
   - name: mission
-    title: 改正の区分
-    description: New（新規制定・被改正）・Partial（一部改正）
+    title:
+      ja: 改正の区分
+      en: Amendment category
+    description:
+      ja: New（新規制定・被改正）・Partial（一部改正）
+      en: New (new enactment, amended), Partial (partial amendment)
     dimension: categorical
   - name: repeal_status
-    title: 廃止の状態
-    description: None・Repeal（廃止）・Expire（失効）・LossOfEffectiveness（実効性喪失）
+    title:
+      ja: 廃止の状態
+      en: Abolition status
+    description:
+      ja: None・Repeal（廃止）・Expire（失効）・LossOfEffectiveness（実効性喪失）
+      en: None, Repeal (repealed), Expire (expired), LossOfEffectiveness (loss of effectiveness)
     dimension: categorical
   - name: repeal_date
-    title: 廃止日
+    title:
+      ja: 廃止日
+      en: Abolition date
   - name: is_in_force_after_repeal
-    title: 廃止後の効力
-    description: 廃止後もなお効力を有する場合に true
+    title:
+      ja: 廃止後の効力
+      en: Effect after abolition
+    description:
+      ja: 廃止後もなお効力を有する場合に true
+      en: true if still in effect after abolition
   - name: current_revision_status
-    title: 法令履歴の状態
-    description: CurrentEnforced（現行）・UnEnforced（未施行）・PreviousEnforced（過去の履歴）・Repeal（廃止）
+    title:
+      ja: 法令履歴の状態
+      en: Law history status
+    description:
+      ja: CurrentEnforced（現行）・UnEnforced（未施行）・PreviousEnforced（過去の履歴）・Repeal（廃止）
+      en: CurrentEnforced (in force), UnEnforced (not yet in force), PreviousEnforced (past history), Repeal (repealed)
     dimension: categorical
   - name: updated_at
-    title: 更新日時
+    title:
+      ja: 更新日時
+      en: Update date and time

@@ -19,61 +19,127 @@ primary_key: [law_id]
 sources: [swagger-ui]
 columns:
   - name: law_id
-    title: 法令 ID
-    description: e-Gov 法令検索が法令ごとに付ける 15 桁の ID。改正しても変わらない
+    title:
+      ja: 法令 ID
+      en: Law ID
+    description:
+      ja: e-Gov 法令検索が法令ごとに付ける 15 桁の ID。改正しても変わらない
+      en: 15-digit ID that e-Gov Law Search assigns to each law. It does not change on amendment
   - name: law_number
-    title: 法令番号
-    description: 例 平成十五年法律第五十七号
+    title:
+      ja: 法令番号
+      en: Law number
+    description:
+      ja: 例 平成十五年法律第五十七号
+      en: 'Example: "平成十五年法律第五十七号" (Act No. 57 of 2003)'
   - name: law_type
-    title: 法令種別
-    description: Constitution（憲法）・Act（法律）・CabinetOrder（政令）・ImperialOrder（勅令）・MinisterialOrdinance（府省令）・Rule（規則）。法律と政令の両方の性格を持つ法令は Act,CabinetOrder のように並ぶ
+    title:
+      ja: 法令種別
+      en: Law type
+    description:
+      ja: Constitution（憲法）・Act（法律）・CabinetOrder（政令）・ImperialOrder（勅令）・MinisterialOrdinance（府省令）・Rule（規則）。法律と政令の両方の性格を持つ法令は Act,CabinetOrder のように並ぶ
+      en: Constitution (constitution), Act (act), CabinetOrder (cabinet order), ImperialOrder (imperial ordinance), MinisterialOrdinance (ministerial ordinance), Rule (rule). Laws with the nature of both act and cabinet order are listed like Act,CabinetOrder
     dimension: categorical
   - name: law_number_era
-    title: 法令番号の元号
+    title:
+      ja: 法令番号の元号
+      en: Era of law number
     description: Meiji・Taisho・Showa・Heisei・Reiwa
   - name: law_number_year
-    title: 法令番号の年
-    description: 元号の年
+    title:
+      ja: 法令番号の年
+      en: Year of law number
+    description:
+      ja: 元号の年
+      en: Year in the Japanese era
   - name: law_number_type
-    title: 法令番号の種別
+    title:
+      ja: 法令番号の種別
+      en: Type of law number
   - name: law_number_serial
-    title: 法令番号の番号
+    title:
+      ja: 法令番号の番号
+      en: Number of law number
   - name: promulgation_date
-    title: 公布日
+    title:
+      ja: 公布日
+      en: Promulgation date
   - name: law_title
-    title: 法令名
+    title:
+      ja: 法令名
+      en: Law name
   - name: law_title_kana
-    title: 法令名の読み
+    title:
+      ja: 法令名の読み
+      en: Reading of law name
   - name: abbreviation
-    title: 略称
-    description: 複数あるときはカンマで区切って並ぶ
+    title:
+      ja: 略称
+      en: Abbreviation
+    description:
+      ja: 複数あるときはカンマで区切って並ぶ
+      en: If there are several, listed separated by commas
   - name: category
-    title: 分類
-    description: e-Gov 法令検索の事項別分類（憲法・刑事・国税・厚生 など 50 分類）
+    title:
+      ja: 分類
+      en: Classification
+    description:
+      ja: e-Gov 法令検索の事項別分類（憲法・刑事・国税・厚生 など 50 分類）
+      en: Subject-matter classification of e-Gov Law Search (50 categories such as "憲法" (constitution), "刑事" (criminal), "国税" (national tax), "厚生" (health and welfare))
     dimension: categorical
   - name: law_revision_id
-    title: 法令履歴 ID
-    description: 取得した日の時点で施行されている法令履歴。laws.revisions と結合できる
+    title:
+      ja: 法令履歴 ID
+      en: Law history ID
+    description:
+      ja: 取得した日の時点で施行されている法令履歴。laws.revisions と結合できる
+      en: Law history in force as of the retrieval date. Can be joined to laws.revisions
   - name: amendment_enforcement_date
-    title: 施行日
-    description: law_revision_id の法令履歴が施行された日
+    title:
+      ja: 施行日
+      en: Effective date
+    description:
+      ja: law_revision_id の法令履歴が施行された日
+      en: Date on which the law history of law_revision_id took effect
   - name: amendment_law_id
-    title: 改正法令の法令 ID
-    description: law_revision_id の法令履歴を作った改正法令。新規制定のときは NULL
+    title:
+      ja: 改正法令の法令 ID
+      en: Law ID of amending legislation
+    description:
+      ja: law_revision_id の法令履歴を作った改正法令。新規制定のときは NULL
+      en: Amending law that created the law history of law_revision_id. NULL for new enactments
   - name: amendment_law_number
-    title: 改正法令の法令番号
+    title:
+      ja: 改正法令の法令番号
+      en: Law number of amending legislation
   - name: amendment_law_title
-    title: 改正法令名
+    title:
+      ja: 改正法令名
+      en: Name of amending legislation
   - name: repeal_status
-    title: 廃止の状態
-    description: None（廃止されていない）・Repeal（廃止）・Expire（失効）・LossOfEffectiveness（実効性喪失）
+    title:
+      ja: 廃止の状態
+      en: Abolition status
+    description:
+      ja: None（廃止されていない）・Repeal（廃止）・Expire（失効）・LossOfEffectiveness（実効性喪失）
+      en: None (not repealed), Repeal (repealed), Expire (expired), LossOfEffectiveness (loss of effectiveness)
     dimension: categorical
   - name: repeal_date
-    title: 廃止日
+    title:
+      ja: 廃止日
+      en: Abolition date
   - name: current_revision_status
-    title: 法令履歴の状態
-    description: CurrentEnforced（現行）・UnEnforced（未施行）・PreviousEnforced（過去の履歴）・Repeal（廃止）
+    title:
+      ja: 法令履歴の状態
+      en: Law history status
+    description:
+      ja: CurrentEnforced（現行）・UnEnforced（未施行）・PreviousEnforced（過去の履歴）・Repeal（廃止）
+      en: CurrentEnforced (in force), UnEnforced (not yet in force), PreviousEnforced (past history), Repeal (repealed)
     dimension: categorical
   - name: updated_at
-    title: 更新日時
-    description: e-Gov 法令検索でこの法令履歴のデータを更新した日時
+    title:
+      ja: 更新日時
+      en: Update date and time
+    description:
+      ja: e-Gov 法令検索でこの法令履歴のデータを更新した日時
+      en: Date and time when e-Gov Law Search updated the data for this law history
