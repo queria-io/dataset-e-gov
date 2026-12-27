@@ -29,6 +29,7 @@ columns:
     title:
       ja: 法令 ID
       en: Law ID
+    entity: jp.law
   - name: law_type
     title:
       ja: 法令種別

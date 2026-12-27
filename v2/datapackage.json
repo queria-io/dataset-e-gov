@@ -1,0 +1,15 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "entities": [
+    {
+      "name": "jp.law",
+      "title": { "ja": "日本の法令", "en": "Law of Japan" },
+      "description": {
+        "ja": "e-Gov 法令検索の 15 文字の法令 ID で識別する、憲法・法律・政令・勅令・府省令・規則。改正しても ID は変わらない。告示・通達・条例には付かない",
+        "en": "The constitution, an act, a cabinet order, an imperial ordinance, a ministerial ordinance or a rule, identified by its 15-character law ID in e-Gov Law Search. A law keeps its ID when it is amended. Public notices, circulars and local ordinances have none"
+      },
+      "pattern": "[1-5][0-9]{2}[0-9A-Z]{12}",
+      "register": { "table": "laws.laws", "column": "law_id", "label": "law_title" }
+    }
+  ]
+}
