@@ -18,17 +18,30 @@ description:
     Source: Compiled from e-Gov Law Search (Digital Agency) (https://laws.e-gov.go.jp/)
 image: cover.png
 topics:
-  - 法令
-  - 法律
-  - 政令
-  - 省令
-  - 条文
-  - 改正
-  - 改正履歴
-  - 施行日
-  - e-Gov
-  - e-Gov法令検索
-  - デジタル庁
+  ja:
+    - 法令
+    - 法律
+    - 政令
+    - 省令
+    - 条文
+    - 改正
+    - 改正履歴
+    - 施行日
+    - e-Gov
+    - e-Gov法令検索
+    - デジタル庁
+  en:
+    - laws and regulations
+    - acts
+    - cabinet orders
+    - ministerial ordinances
+    - articles of law
+    - amendments
+    - amendment history
+    - effective dates
+    - e-Gov
+    - e-Gov Law Search
+    - Digital Agency
 language: ja
 licenses:
   - JP-PDL-1.0
