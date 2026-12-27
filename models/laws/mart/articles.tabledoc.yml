@@ -32,6 +32,7 @@ columns:
     title:
       ja: 法令 ID
       en: Law ID
+    entity: jp.law
   - name: position
     title:
       ja: 並び順
